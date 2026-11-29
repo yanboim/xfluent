@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XFluent 语义翻译</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="XFluent" class="brand-icon" />
+        <div>
+          <div class="brand-title">XFluent</div>
+          <div class="brand-sub">大模型语义划词翻译</div>
+        </div>
+      </div>
+      <label class="switch" title="全局开关">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="statusBar" class="status-bar">
+      <span class="status-dot"></span>
+      <span id="statusText" class="status-text">加载配置中…</span>
+      <button type="button" id="statusAction" class="link-btn">配置</button>
+    </div>
+
+    <section class="section">
+      <div class="label-row">
+        <span class="label">划词触发方式</span>
+        <span class="hint">快捷键 Alt+T 随时可用</span>
+      </div>
+      <div class="segmented" id="triggerModeGroup">
+        <button type="button" data-value="icon">悬浮图标</button>
+        <button type="button" data-value="auto">自动弹出</button>
+        <button type="button" data-value="shortcut">仅快捷键</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="label-row">
+        <span class="label">默认语义风格</span>
+        <span class="hint">中→英 / 英→中 智能互译</span>
+      </div>
+      <div class="segmented" id="styleGroup">
+        <button type="button" data-value="natural">地道语义</button>
+        <button type="button" data-value="x_native">X 网感</button>
+        <button type="button" data-value="precise">专业精准</button>
+      </div>
+    </section>
+
+    <section class="section toggles">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">X (Twitter) 推文语境增强</div>
+          <div class="toggle-desc">划词自动结合整条推文上下文，精准解梗</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="xContextToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row" id="siteMuteRow" hidden>
+        <div>
+          <div class="toggle-title">在当前网站启用</div>
+          <div class="toggle-desc" id="currentHostLabel">—</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="siteEnabledToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section quick-box">
+      <div class="label-row">
+        <span class="label">快捷语义试译 / 写推润色</span>
+        <span id="quickDirBadge" class="mini-badge">中 ↔ 英</span>
+      </div>
+      <textarea
+        id="quickInput"
+        rows="2"
+        placeholder="输入中文写地道英文推文，或粘贴英文看地道中文… (Ctrl+Enter 翻译)"
+      ></textarea>
+      <div class="quick-actions">
+        <button type="button" id="quickTranslateBtn" class="primary-btn">语义翻译</button>
+        <button type="button" id="quickCopyBtn" class="ghost-btn" hidden>复制译文</button>
+      </div>
+      <div id="quickOutput" class="quick-output" hidden></div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="openOptionsBtn" class="footer-btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        <span>模型配置与高级设置</span>
+      </button>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

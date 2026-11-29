@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XFluent 设置 - 大模型语义划词翻译</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../../icons/icon128.png" alt="XFluent" class="brand-logo" />
+        <div>
+          <h1>XFluent 设置</h1>
+          <p class="subtitle">基于大模型的网页划词语义翻译 · 专为 X (Twitter) 深度优化</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="resetBtn" class="btn btn-ghost">恢复默认</button>
+        <button type="button" id="saveBtn" class="btn btn-primary">保存设置</button>
+      </div>
+    </header>
+
+    <main class="cards">
+      <!-- Section 1: LLM API -->
+      <section class="card">
+        <div class="card-head">
+          <h2>大模型 API 配置</h2>
+          <span class="tag">OpenAI 兼容协议</span>
+        </div>
+        <p class="card-desc">
+          所有 API Key 仅保存在你的本地浏览器 <code>chrome.storage.local</code> 中，直接请求你指定的接口地址，不经由任何第三方中转。
+        </p>
+
+        <div class="field">
+          <label>快捷服务商预设</label>
+          <div id="presetGrid" class="preset-grid"></div>
+          <p id="presetHint" class="field-hint"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="baseUrlInput">API Base URL</label>
+            <input
+              type="url"
+              id="baseUrlInput"
+              placeholder="https://api.deepseek.com/v1"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="field-hint">支持填写到 <code>/v1</code> 或完整的 <code>/chat/completions</code></p>
+          </div>
+
+          <div class="field">
+            <label for="modelInput">模型名称 (Model)</label>
+            <input
+              type="text"
+              id="modelInput"
+              placeholder="deepseek-chat / gpt-4o-mini"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="field-hint">填写该服务商支持的任意聊天模型 ID</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="apiKeyInput">API Key</label>
+          <div class="input-with-btn">
+            <input
+              type="password"
+              id="apiKeyInput"
+              placeholder="sk-..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="toggleKeyBtn" class="btn btn-ghost btn-sm">显示</button>
+          </div>
+          <p class="field-hint">使用本地 Ollama / LM Studio 时可留空</p>
+        </div>
+
+        <div class="test-bar">
+          <button type="button" id="testConnBtn" class="btn btn-secondary">测试连接并试译推特俚语</button>
+          <span id="testStatus" class="test-status"></span>
+        </div>
+        <div id="testPreview" class="test-preview" hidden>
+          <div class="test-preview-orig">测试原句：This feature is lowkey cooked, we need to ship a fix ASAP.</div>
+          <div id="testPreviewOut" class="test-preview-out"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Translation Behavior -->
+      <section class="card">
+        <div class="card-head">
+          <h2>划词与语义翻译偏好</h2>
+          <span class="tag">默认中→英 / 英→中</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="triggerModeSelect">划词触发方式</label>
+            <select id="triggerModeSelect">
+              <option value="icon">划词后显示悬浮图标，点击翻译（推荐）</option>
+              <option value="auto">划词松开鼠标后自动弹出翻译</option>
+              <option value="shortcut">仅通过快捷键 (Alt+T) 或右键菜单触发</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="styleSelect">默认语义风格</label>
+            <select id="styleSelect">
+              <option value="natural">地道语义 — 母语级流畅表达，拒绝翻译腔（推荐）</option>
+              <option value="x_native">推特网感 — 简练有梗、还原 X 真实社交口吻</option>
+              <option value="precise">专业精准 — 适合技术、财经与深度长文</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="switch-list">
+          <label class="switch-item">
+            <div>
+              <div class="switch-title">X (Twitter) 推文语境增强</div>
+              <div class="switch-desc">在 x.com / twitter.com 划选句子片段时，自动附带所在推文上下文供大模型消歧（不翻译上下文）</div>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="xContextInput" />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="switch-item">
+            <div>
+              <div class="switch-title">自动附带俚语 / 梗微注解</div>
+              <div class="switch-desc">遇到难以直译的英文梗、反讽或行业黑话时，在译文下方补充 1~2 句简短语境说明（也可在浮窗内按需点击“解读语境”）</div>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="explainSlangInput" />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="switch-item">
+            <div>
+              <div class="switch-title">流式输出 (Streaming)</div>
+              <div class="switch-desc">实时逐字渲染译文，显著降低等待感知（若少数中转站不支持流式，可关闭此项）</div>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="streamInput" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="range-label-row">
+            <label for="temperatureInput">表达灵活度 (Temperature)</label>
+            <span id="temperatureValue" class="range-value">0.35</span>
+          </div>
+          <input type="range" id="temperatureInput" min="0" max="1" step="0.05" value="0.35" />
+          <p class="field-hint">较低（0.1~0.3）更稳健忠实；中等（0.35~0.5）自然流畅有语义感；较高（0.6+）更有网感与创意</p>
+        </div>
+
+        <div class="field">
+          <label for="customPromptInput">自定义附加提示词（可选）</label>
+          <textarea
+            id="customPromptInput"
+            rows="3"
+            placeholder="例如：AI/编程术语保留英文原词；中文翻英文时偏简洁口语，适合直接发 X 评论区…"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section 3: Site Rules -->
+      <section class="card">
+        <div class="card-head">
+          <h2>网站禁用名单</h2>
+          <span class="tag">默认全网页生效</span>
+        </div>
+        <div class="field">
+          <label for="disabledHostsInput">以下域名暂停划词触发（每行一个域名）</label>
+          <textarea
+            id="disabledHostsInput"
+            rows="3"
+            placeholder="example.com&#10;docs.google.com"
+            spellcheck="false"
+          ></textarea>
+          <p class="field-hint">即使在禁用名单中，仍可随时通过右键菜单或快捷键 <code>Alt+T</code> 手动触发翻译</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XFluent Privacy Policy / 隐私政策</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131922;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e7e9ea;
+      --muted: #8b98a5;
+      --accent: #1d9bf0;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+        --text: #0f1419;
+        --muted: #536471;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 36px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+    h2 {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 19px;
+      color: var(--accent);
+    }
+    h3 { margin: 18px 0 6px; font-size: 15.5px; }
+    p, li { font-size: 14.5px; color: var(--text); }
+    ul { padding-left: 20px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(29, 155, 240, 0.12);
+    }
+    @media (max-width: 600px) {
+      main { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>XFluent 隐私政策 / Privacy Policy</h1>
+    <div class="meta">生效日期 / Effective Date: 2026-11-29 · Chrome Extension: XFluent - 大模型语义划词翻译</div>
+
+    <h2>中文版</h2>
+    <p>XFluent 高度重视您的隐私。本扩展遵循“数据最小化”与“本地优先”原则设计。</p>
+
+    <h3>1. 我们收集哪些数据？</h3>
+    <p><strong>开发者不收集、不存储、也不出售任何个人身份信息、浏览历史或翻译记录。</strong>本扩展不包含任何第三方统计分析、广告追踪或遥测代码，也没有开发者自建的后端服务器。</p>
+
+    <h3>2. 本地存储的数据</h3>
+    <p>您的配置仅存储在本地浏览器的 <code>chrome.storage.local</code> 中，包括 API Base URL、模型名称、API Key、划词触发方式、语义风格、X 语境增强开关、自定义提示词及网站禁用名单。您可以随时清除配置或卸载扩展以彻底删除所有本地数据。</p>
+
+    <h3>3. 向您配置的大模型接口发送的数据</h3>
+    <p>仅当您主动触发翻译时，扩展会将以下信息<strong>直接发送至您自行配置的大模型 API 地址</strong>（如 DeepSeek、OpenAI、OpenRouter、本地 Ollama 等）：</p>
+    <ul>
+      <li>您当前划选的文本片段；</li>
+      <li>当您在 <code>x.com</code> / <code>twitter.com</code> 开启“X 推文语境增强”且局部划词时，附带所在推文的公开文本上下文（仅用于消除指代和俚语歧义）。</li>
+    </ul>
+
+    <h3>4. 权限说明</h3>
+    <ul>
+      <li><code>storage</code>：在本地保存您的模型配置与偏好设置。</li>
+      <li><code>contextMenus</code>：提供右键菜单快捷翻译入口。</li>
+      <li><code>activeTab</code>：读取当前标签页域名以支持单站暂停开关并响应快捷键。</li>
+      <li><code>host_permissions</code>：用于后台直接请求您自行配置的大模型 OpenAI 兼容接口（含中转站与本地模型）。</li>
+    </ul>
+
+    <h3>5. 联系方式</h3>
+    <p>如有隐私相关问题，请联系开发者：<a href="mailto:hello@yanbo.im" style="color: var(--accent);">hello@yanbo.im</a></p>
+
+    <h2>English Version</h2>
+    <p>XFluent is built with a local-first, zero-tracking architecture.</p>
+
+    <h3>1. Data Collection</h3>
+    <p><strong>The developer does not collect, store, sell, or share any personal data, browsing history, or translation history.</strong> XFluent includes no analytics, telemetry, ads, or developer-operated servers.</p>
+
+    <h3>2. Local Storage</h3>
+    <p>Your API Base URL, model name, API Key, trigger mode, translation style, custom prompt, and site rules are stored strictly on your device in <code>chrome.storage.local</code>. Uninstalling the extension deletes all locally stored data.</p>
+
+    <h3>3. Data Sent to Your Configured LLM Provider</h3>
+    <p>Only when you explicitly trigger a translation does XFluent send your selected text (and optionally the surrounding tweet text on <code>x.com</code> / <code>twitter.com</code> when X Context Enhancement is enabled) directly from your browser to the LLM API endpoint you configured. If you configure a local model server such as Ollama on <code>localhost</code>, no data leaves your device.</p>
+
+    <h3>4. Permissions</h3>
+    <ul>
+      <li><code>storage</code>: Stores preferences and user-supplied API configuration locally.</li>
+      <li><code>contextMenus</code>: Provides the right-click translate menu item.</li>
+      <li><code>activeTab</code>: Reads the current tab hostname for per-site toggling and forwards keyboard shortcuts.</li>
+      <li><code>host_permissions</code>: Allows the background service worker to connect directly to user-configured OpenAI-compatible API endpoints.</li>
+    </ul>
+
+    <h3>5. Contact</h3>
+    <p>For privacy inquiries, contact: <a href="mailto:hello@yanbo.im" style="color: var(--accent);">hello@yanbo.im</a></p>
+  </main>
+</body>
+</html>
