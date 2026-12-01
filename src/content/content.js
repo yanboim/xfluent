@@ -487,10 +487,10 @@
     triggerBtn.title = 'XFluent 语义翻译 (Alt+T)';
     triggerBtn.setAttribute('aria-label', 'XFluent 语义翻译');
     triggerBtn.innerHTML = `
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-        <path d="M5 5.5L18.5 18.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M18 5.5L5.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
-        <circle cx="18.2" cy="5.8" r="2.6" fill="#1D9BF0"/>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+        <path d="M5.5 18.2L16.5 7.2" stroke="#1D9BF0" stroke-width="2.35" stroke-linecap="round"/>
+        <path d="M5.5 5.8L18.5 18.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 3.2C18.2 5.1 18.9 5.8 20.8 6C18.9 6.2 18.2 6.9 18 8.8C17.8 6.9 17.1 6.2 15.2 6C17.1 5.8 17.8 5.1 18 3.2Z" fill="#38BDF8"/>
       </svg>
     `;
     // Prevent losing page selection on mousedown

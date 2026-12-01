@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <!-- Deep obsidian-midnight base gradient -->
+    <linearGradient id="bgGrad" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141E30"/>
+      <stop offset="52%" stop-color="#0B111E"/>
+      <stop offset="100%" stop-color="#070A12"/>
+    </linearGradient>
+
+    <!-- Atmospheric X-blue aura behind the emblem -->
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 34) rotate(130) scale(86 86)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#1D9BF0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1D9BF0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Secondary deep violet-indigo depth glow at bottom-left -->
+    <radialGradient id="auraBottom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 104) rotate(-35) scale(64 64)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Glass top rim highlight -->
+    <linearGradient id="rimGrad" x1="20" y1="10" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Primary white-platinum diagonal ribbon (top-left to bottom-right) -->
+    <linearGradient id="strokeWhite" x1="34" y1="34" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Bidirectional electric cyan-blue fluid ribbon (bottom-left to top-right) -->
+    <linearGradient id="strokeBlue" x1="34" y1="94" x2="94" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D9BF0"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+
+    <!-- AI 4-point semantic sparkle gradient -->
+    <linearGradient id="sparkGrad" x1="82" y1="22" x2="104" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#1D9BF0"/>
+    </linearGradient>
+
+    <!-- Soft drop shadow for the X emblem -->
+    <filter id="emblemShadow" x="16" y="16" width="96" height="96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#020617" flood-opacity="0.62"/>
+    </filter>
+
+    <!-- Subtle sparkle glow -->
+    <filter id="sparkGlow" x="70" y="12" width="46" height="46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#38BDF8" flood-opacity="0.85"/>
+    </filter>
+
+    <!-- Outer squircle clip -->
+    <clipPath id="squircleClip">
+      <rect x="8" y="8" width="112" height="112" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- Squircle container with CWS-friendly safe padding (8px margin on 128px canvas) -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bgGrad)"/>
+    <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#aura)"/>
+    <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#auraBottom)"/>
+    <!-- Subtle top glass sheen -->
+    <ellipse cx="64" cy="12" rx="56" ry="20" fill="#FFFFFF" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Crisp inner glass border -->
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" stroke="url(#rimGrad)" stroke-width="1.5"/>
+
+  <!-- Emblem: Interlocking bidirectional X (semantic translation + X identity) -->
+  <g filter="url(#emblemShadow)">
+    <!-- Back-to-front fluid blue-cyan stroke (bottom-left -> top-right, with subtle arrow-ribbon taper) -->
+    <path
+      d="M37 91 L87 41"
+      stroke="url(#strokeBlue)"
+      stroke-width="11.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Center subtle dark separator halo so the white stroke cleanly crosses over the blue ribbon -->
+    <path
+      d="M36 37 L92 91"
+      stroke="#090F1A"
+      stroke-width="19"
+      stroke-linecap="round"
+      stroke-opacity="0.58"
+    />
+
+    <!-- Foreground bold platinum-white X diagonal (top-left -> bottom-right) -->
+    <path
+      d="M36 37 L92 91"
+      stroke="url(#strokeWhite)"
+      stroke-width="13.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Fine specular ridge along the white stroke -->
+    <path
+      d="M38 35.5 L90 87.5"
+      stroke="#FFFFFF"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-opacity="0.45"
+    />
+  </g>
+
+  <!-- 4-point AI semantic sparkle star at top-right tip of the blue stroke -->
+  <g filter="url(#sparkGlow)">
+    <path
+      d="M93 22 C93.8 29.8 96.2 32.2 104 33 C96.2 33.8 93.8 36.2 93 44 C92.2 36.2 89.8 33.8 82 33 C89.8 32.2 92.2 29.8 93 22 Z"
+      fill="url(#sparkGrad)"
+    />
+  </g>
+</svg>

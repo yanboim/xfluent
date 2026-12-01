@@ -21,7 +21,7 @@ function collectFiles(entry) {
   if (stat.isFile()) return [entry];
   const results = [];
   for (const name of fs.readdirSync(full)) {
-    if (name.startsWith('.') || name === 'Thumbs.db') continue;
+    if (name.startsWith('.') || name === 'Thumbs.db' || name.endsWith('.svg')) continue;
     results.push(...collectFiles(path.join(entry, name)));
   }
   return results;
