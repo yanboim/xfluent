@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XFluent — 专为 X (Twitter) 深度优化的大模型语义划词翻译</title>
+  <meta
+    name="description"
+    content="XFluent 是一款基于大模型的网页划词语义翻译 Chrome 扩展，默认中英智能互译、拒绝翻译腔，专为 X (Twitter) 推文语境解梗与发推一键译文替换深度优化。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="XFluent — 大模型语义划词翻译 Chrome 插件" />
+  <meta
+    property="og:description"
+    content="专为 X (Twitter) 深度优化：中英智能互译、推文热梗语境解读、发推一键译文替换。本地优先，自由接入主流大模型与本地模型。"
+  />
+  <meta property="og:image" content="https://yanboim.github.io/xfluent/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="XFluent — 大模型语义划词翻译" />
+  <meta name="twitter:description" content="写中文发推一键替换地道英文，刷 X 读懂英文俚语热梗。" />
+  <meta name="twitter:image" content="https://yanboim.github.io/xfluent/assets/og-cover.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/icon128.png" alt="XFluent Logo" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">XFluent</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#compare" data-i18n="nav.compare">语义对比</a>
+        <a href="#features" data-i18n="nav.features">核心特性</a>
+        <a href="#install" data-i18n="nav.install">快速安装</a>
+        <a href="#privacy" data-i18n="nav.privacy">隐私安全</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="langToggle" class="icon-pill" title="Switch Language / 切换语言">EN</button>
+        <button type="button" id="themeToggle" class="icon-pill icon-only" title="切换深色/浅色主题" aria-label="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener" class="nav-cta">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 015.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="hero.badge">Chrome Manifest V3 · 专为 X (Twitter) 深度优化</span>
+        </div>
+        <h1 class="hero-title" data-i18n-html="hero.title">
+          划词即语义翻译，<br />写推<span class="accent-text">一键替换</span>地道英文
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          告别机械直译与生硬翻译腔。XFluent 智能识别中英互译，读取 X 推文上下文精准解梗，并在发推与评论框中一键替换译文。
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#install" class="btn btn-primary" data-i18n="hero.ctaInstall">立即安装扩展</a>
+          <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="hero.ctaGithub">查看开源代码</a>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span data-i18n="hero.trust1">零依赖 · 零追踪</span>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span data-i18n="hero.trust2">API Key 仅存本地</span>
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span data-i18n="hero.trust3">支持主流云端与本地模型</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Live Demo -->
+      <div class="demo-shell">
+        <div class="demo-tabs" role="tablist">
+          <button type="button" class="demo-tab active" data-demo="composer" role="tab" aria-selected="true" data-i18n="demo.tabComposer">
+            发推一键替换演示
+          </button>
+          <button type="button" class="demo-tab" data-demo="slang" role="tab" aria-selected="false" data-i18n="demo.tabSlang">
+            X 热梗语境解读演示
+          </button>
+        </div>
+
+        <!-- Demo Panel 1: X Composer + Replace -->
+        <div class="demo-stage" id="demoComposer">
+          <div class="mock-x-header">
+            <span class="mock-x-title" data-i18n="demo.composeTitle">发帖 / Compose on X</span>
+            <div class="mock-x-right">
+              <button type="button" id="demoResetBtn" class="mini-reset" hidden data-i18n="demo.reset">↺ 重置演示</button>
+              <span class="mock-post-btn" data-i18n="demo.postBtn">发布 Post</span>
+            </div>
+          </div>
+
+          <div class="mock-composer">
+            <div class="mock-avatar">XF</div>
+            <div class="mock-composer-body">
+              <div class="mock-editor" id="demoEditorText">
+                <span class="mock-selected" id="demoSelectedSpan">这只是一个梗，不要太在意了</span>
+              </div>
+              <div class="mock-composer-bar">
+                <span class="mock-tools">GIF · Emoji · Poll</span>
+                <div class="mock-counter">
+                  <span id="demoCharCount">13 / 280</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" class="ring-svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="2.5" />
+                    <circle id="demoRingCircle" cx="12" cy="12" r="9" fill="none" stroke="#1d9bf0" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="52" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating XFluent Card -->
+          <div class="xf-demo-card" id="demoCard1">
+            <div class="xf-card-head">
+              <div class="xf-card-head-l">
+                <span class="xf-dot"></span>
+                <span class="xf-pill">中文 → English ⇅</span>
+              </div>
+              <div class="xf-style-switcher" id="demoStyleSwitcher">
+                <button type="button" class="xf-style-opt active" data-style="natural" data-i18n="demo.styleNatural">地道</button>
+                <button type="button" class="xf-style-opt" data-style="x_native" data-i18n="demo.styleX">X网感</button>
+                <button type="button" class="xf-style-opt" data-style="precise" data-i18n="demo.stylePrecise">专业</button>
+              </div>
+            </div>
+            <div class="xf-card-src">这只是一个梗，不要太在意了</div>
+            <div class="xf-card-body" id="demoCard1Output">It's just a meme, don't take it too seriously.</div>
+            <div class="xf-card-foot">
+              <div class="xf-card-acts">
+                <button type="button" id="demoReplaceBtn" class="xf-act xf-act-primary">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M17 3l4 4-4 4M3 11V9a4 4 0 014-4h14M7 21l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="demoReplaceLabel" data-i18n="demo.replaceBtn">点击试用「替换」</span>
+                </button>
+                <button type="button" id="demoCopyBtn" class="xf-act" data-i18n="demo.copyBtn">复制</button>
+              </div>
+              <span class="xf-model">SSE 流式 · 0.4s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Panel 2: X Slang & Context Breakdown -->
+        <div class="demo-stage" id="demoSlang" hidden>
+          <div class="mock-tweet">
+            <div class="mock-avatar alt">AL</div>
+            <div class="mock-tweet-content">
+              <div class="mock-user">Alex Rivera <span>@alex_builds · 2m</span></div>
+              <p class="mock-tweet-text">
+                Honestly our release pipeline is <span class="mock-selected">lowkey cooked</span> right now, gonna ship a hotfix before everyone wakes up.
+              </p>
+            </div>
+          </div>
+
+          <div class="xf-demo-card">
+            <div class="xf-card-head">
+              <div class="xf-card-head-l">
+                <span class="xf-dot"></span>
+                <span class="xf-pill">English → 中文 ⇅</span>
+                <span class="xf-x-tag" data-i18n="demo.xContextTag">X 语境</span>
+              </div>
+              <span class="xf-pill subtle">X网感</span>
+            </div>
+            <div class="xf-card-src">lowkey cooked</div>
+            <div class="xf-card-body">
+              <div id="demoSlangMain">说实话有点崩了 / 快寄了</div>
+              <div class="xf-slang-note" id="demoSlangNote">
+                💡 <strong>语境解读：</strong>结合所在推文，<code>lowkey</code> 表示“暗地里/其实有点”，<code>cooked</code> 是 X 常见俚语，指“彻底完了、出大状况”，而非字面上的“低调煮熟”。
+              </div>
+            </div>
+            <div class="xf-card-foot">
+              <div class="xf-card-acts">
+                <button type="button" id="demoExplainToggle" class="xf-act xf-act-primary" data-i18n="demo.toggleExplain">收起语境解读</button>
+                <span class="xf-act muted" data-i18n="demo.ctxAware">已结合整条推文消歧</span>
+              </div>
+              <span class="xf-model">Shadow DOM</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="demo-caption" data-i18n="demo.caption">
+          ↑ 上方为可交互演示：切换「地道 / X网感 / 专业」或直接点击「替换」体验真实写推流程
+        </p>
+      </div>
+    </section>
+
+    <!-- Semantic Comparison -->
+    <section id="compare" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="compare.kicker">语义翻译 vs 传统机翻</span>
+        <h2 data-i18n="compare.title">读起来像母语者，而不是翻译软件</h2>
+        <p data-i18n="compare.sub">结合推文语境、语气情绪与中英混排习惯，真正理解你想表达的意思。</p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="compare-card">
+          <div class="compare-dir">中文 → English</div>
+          <div class="compare-orig">这只是一个梗，不要太在意了</div>
+          <div class="compare-row bad">
+            <span class="compare-tag" data-i18n="compare.mt">传统机翻</span>
+            <span>This is just a stem, don't care too much.</span>
+          </div>
+          <div class="compare-row good">
+            <span class="compare-tag">XFluent</span>
+            <span>It's just a meme, don't take it too seriously.</span>
+          </div>
+        </article>
+
+        <article class="compare-card">
+          <div class="compare-dir">English → 中文 · X 俚语</div>
+          <div class="compare-orig">Our release pipeline is lowkey cooked right now.</div>
+          <div class="compare-row bad">
+            <span class="compare-tag" data-i18n="compare.mt">传统机翻</span>
+            <span>我们的发布管道现在低调地煮熟了。</span>
+          </div>
+          <div class="compare-row good">
+            <span class="compare-tag">XFluent</span>
+            <span>说实话，我们的发布流程现在有点崩了。</span>
+          </div>
+        </article>
+
+        <article class="compare-card">
+          <div class="compare-dir">中英混排自动识别 → English</div>
+          <div class="compare-orig">这个 PR 的 refactor 做得很优雅，比 v2 快了 3x</div>
+          <div class="compare-row bad">
+            <span class="compare-tag" data-i18n="compare.mt">传统机翻</span>
+            <span data-i18n="compare.mixedBad">常因夹杂英文单词误判语种，或生硬直译</span>
+          </div>
+          <div class="compare-row good">
+            <span class="compare-tag">XFluent</span>
+            <span>Super clean refactor on this PR — 3x faster than v2.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="features.kicker">核心能力</span>
+        <h2 data-i18n="features.title">为高频 X 用户与深度网页阅读打磨的每一处细节</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f1Title">智能中英双向识别</h3>
+          <p data-i18n="features.f1Desc">自动过滤 @用户名、#标签、$股票代码与链接干扰；对中英混排文本做语义加权，默认划中文翻英文、划英文翻中文。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 3l4 4-4 4M3 11V9a4 4 0 014-4h14M7 21l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f2Title">发推一键「译文替换」</h3>
+          <p data-i18n="features.f2Desc">原生适配 X 的 Draft.js 编辑器与常见网页输入框，点击「替换」直接写入译文，同步更新字数圆环并支持 Ctrl+Z 撤销。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f3Title">X 推文语境增强 & 解梗</h3>
+          <p data-i18n="features.f3Desc">局部划词自动结合整条推文上下文消除指代歧义；遇到晦涩俚语、双关或反讽，一键点击「解读语境」看清潜台词。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f4Title">流式输出 + 防误触交互</h3>
+          <p data-i18n="features.f4Desc">默认划词显示小图标点击触发，避免误触消耗 Token；SSE 逐字流式渲染，关闭浮窗自动中止请求；随时切换自动弹出或 Alt+T。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18M12 7a5 5 0 010 10" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f5Title">Shadow DOM 主题自适应</h3>
+          <p data-i18n="features.f5Desc">样式完全隔离不破坏页面布局，自动识别并匹配 X 的纯黑（Lights Out）、深蓝（Dim）与浅色主题，浮窗可自由拖拽。</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 data-i18n="features.f6Title">自由接入大模型（BYOK）</h3>
+          <p data-i18n="features.f6Desc">兼容标准 OpenAI 协议，支持接入主流云端大模型、本地离线模型与自定义中转服务，按你的速度与成本偏好自由切换。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Start / Install -->
+    <section id="install" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="install.kicker">3 步快速开始</span>
+        <h2 data-i18n="install.title">1 分钟装好，即刻开启母语级 X 体验</h2>
+        <p data-i18n="install.sub">兼容 Chrome、Edge、Brave、Arc 等所有 Chromium 内核浏览器。</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 data-i18n="install.s1Title">获取并加载扩展</h3>
+          <p data-i18n="install.s1Desc">Chrome 应用商店审核中，你现在就可以通过 GitHub 零构建直接本地加载（无需 npm install）：</p>
+          <div class="code-copy">
+            <code id="cloneCmd">git clone https://github.com/yanboim/xfluent.git</code>
+            <button type="button" id="copyCloneBtn" class="copy-mini" data-i18n="demo.copyBtn">复制</button>
+          </div>
+          <p class="step-note" data-i18n-html="install.s1Note">
+            打开 <code>chrome://extensions/</code> → 开启「开发者模式」→ 点击「加载已解压的扩展程序」选择仓库目录即可。
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 data-i18n="install.s2Title">配置你的大模型 API</h3>
+          <p data-i18n="install.s2Desc">点击浏览器工具栏的 XFluent 图标进入设置页，填入你常用的主流云端大模型、本地模型或自定义兼容中转接口，点击一键测试试译即可保存。</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 data-i18n="install.s3Title">划词即译 · 一键替换</h3>
+          <p data-i18n="install.s3Desc">打开 X (Twitter) 或任意网页，划选英文看地道中文，或在发推框划选中文点击「替换」直接变成母语英文；按 Alt+T 或右键也可随时呼出。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="section container">
+      <div class="privacy-banner">
+        <div class="privacy-left">
+          <span class="section-kicker" data-i18n="privacy.kicker">隐私与安全承诺</span>
+          <h2 data-i18n="privacy.title">你的 API Key 和翻译内容，绝不经过第三方中转</h2>
+          <p data-i18n="privacy.desc">
+            XFluent 坚持本地优先、零追踪架构。扩展完全开源透明，不包含任何统计分析或广告代码，你可以随时查阅源码。
+          </p>
+          <div class="privacy-actions">
+            <a href="privacy.html" class="btn btn-secondary" data-i18n="privacy.readPolicy">阅读完整隐私政策 →</a>
+          </div>
+        </div>
+        <div class="privacy-pillars">
+          <div class="pillar">
+            <strong data-i18n="privacy.p1Title">零自建后端服务器</strong>
+            <span data-i18n="privacy.p1Desc">请求直接从你的浏览器发出，直连你配置的模型接口。</span>
+          </div>
+          <div class="pillar">
+            <strong data-i18n="privacy.p2Title">仅本地存储配置</strong>
+            <span data-i18n="privacy.p2Desc">密钥与偏好仅存于 chrome.storage.local，卸载即彻底清除。</span>
+          </div>
+          <div class="pillar">
+            <strong data-i18n="privacy.p3Title">支持 100% 本地离线模型</strong>
+            <span data-i18n="privacy.p3Desc">连接本机模型服务时，翻译内容全程不离开你的电脑。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">FAQ</span>
+        <h2 data-i18n="faq.title">常见问题</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="faq.q1">XFluent 是免费的吗？使用成本高吗？</summary>
+          <p data-i18n="faq.a1">XFluent 扩展本身完全免费且开源，采用 BYOK（自带密钥）模式。划词翻译单次消耗的 Token 极少，配合主流高性价比大模型几乎可以忽略不计；如果连接本地模型服务则完全零费用。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq.q2">为什么默认划词后显示小图标，而不是直接自动翻译？</summary>
+          <p data-i18n="faq.a2">为了避免你日常浏览网页或复制文字时频繁误触而浪费大模型 Token。如果你更喜欢松开鼠标立刻翻译，可以在插件弹窗里一键切换为「自动弹出」模式，或者随时用 Alt+T 快捷键触发。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq.q3">在 X 发推框点击「替换」后，字数统计会正常更新吗？</summary>
+          <p data-i18n="faq.a3">会的。XFluent 针对 X 的 Draft.js 编辑器做了专项适配，通过合成剪贴板粘贴事件更新编辑器内部状态，不仅会同步刷新右侧字数圆环，还原生支持 Ctrl+Z 一键撤销回中文原文。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq.q4">除了 X (Twitter)，其他网站也能用吗？</summary>
+          <p data-i18n="faq.a4">默认全网页生效，涵盖新闻、技术文档、GitHub、Reddit 等任意网站；当检测到你处于 x.com / twitter.com 时会自动开启推文上下文增强。你也随时可以在弹窗中关闭指定网站的划词触发。</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq.q5">支持 Edge、Brave、Arc 等浏览器吗？</summary>
+          <p data-i18n="faq.a5">完全支持。只要是基于 Chromium 内核且支持 Chrome Manifest V3 扩展的桌面浏览器均可流畅运行。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon128.png" alt="XFluent" width="24" height="24" class="footer-logo" />
+        <span>XFluent</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-muted" data-i18n="footer.tagline">大模型语义划词翻译</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener">GitHub</a>
+        <a href="privacy.html" data-i18n="footer.privacy">隐私政策</a>
+        <a href="mailto:hello@yanbo.im">hello@yanbo.im</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
