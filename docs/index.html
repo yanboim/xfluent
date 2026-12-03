@@ -52,11 +52,18 @@
             <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener" class="nav-cta">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 015.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+        <a
+          href="https://chromewebstore.google.com/detail/aimbeplkafngjhbodobibjoifedkgiid"
+          target="_blank"
+          rel="noopener"
+          class="nav-cta"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <circle cx="12" cy="12" r="3.6" />
+            <path d="M12 8.4h8.5M8.9 13.8L4.7 6.5M15.1 13.8l-4.2 7.3" stroke-linecap="round" />
           </svg>
-          <span>GitHub</span>
+          <span data-i18n="nav.download">下载插件</span>
         </a>
       </div>
     </nav>
@@ -78,8 +85,20 @@
         </p>
 
         <div class="hero-ctas">
-          <a href="#install" class="btn btn-primary" data-i18n="hero.ctaInstall">立即安装扩展</a>
-          <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="hero.ctaGithub">查看开源代码</a>
+          <a
+            href="https://chromewebstore.google.com/detail/aimbeplkafngjhbodobibjoifedkgiid"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="3.6" />
+              <path d="M12 8.4h8.5M8.9 13.8L4.7 6.5M15.1 13.8l-4.2 7.3" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="hero.ctaInstall">前往 Chrome 商店免费安装</span>
+          </a>
+          <a href="#install" class="btn btn-secondary" data-i18n="hero.ctaGuide">查看 3 步上手指南</a>
         </div>
 
         <div class="trust-row">
@@ -345,14 +364,19 @@
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">01</div>
-          <h3 data-i18n="install.s1Title">获取并加载扩展</h3>
-          <p data-i18n="install.s1Desc">Chrome 应用商店审核中，你现在就可以通过 GitHub 零构建直接本地加载（无需 npm install）：</p>
-          <div class="code-copy">
-            <code id="cloneCmd">git clone https://github.com/yanboim/xfluent.git</code>
-            <button type="button" id="copyCloneBtn" class="copy-mini" data-i18n="demo.copyBtn">复制</button>
-          </div>
-          <p class="step-note" data-i18n-html="install.s1Note">
-            打开 <code>chrome://extensions/</code> → 开启「开发者模式」→ 点击「加载已解压的扩展程序」选择仓库目录即可。
+          <h3 data-i18n="install.s1Title">Chrome 商店一键安装</h3>
+          <p data-i18n="install.s1Desc">前往 Chrome 应用商店页面，点击「添加至 Chrome」即可秒速安装并自动接收后续版本更新：</p>
+          <a
+            href="https://chromewebstore.google.com/detail/aimbeplkafngjhbodobibjoifedkgiid"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary step-cta"
+            data-i18n="install.s1Btn"
+          >
+            直接前往 Chrome 应用商店 →
+          </a>
+          <p class="step-note" data-i18n="install.s1Note">
+            Edge、Brave、Arc 等 Chromium 内核浏览器同样可直接点击上方按钮一键安装。
           </p>
         </div>
 
@@ -377,7 +401,7 @@
           <span class="section-kicker" data-i18n="privacy.kicker">隐私与安全承诺</span>
           <h2 data-i18n="privacy.title">你的 API Key 和翻译内容，绝不经过第三方中转</h2>
           <p data-i18n="privacy.desc">
-            XFluent 坚持本地优先、零追踪架构。扩展完全开源透明，不包含任何统计分析或广告代码，你可以随时查阅源码。
+            XFluent 坚持本地优先、零追踪架构，严格遵循最小权限原则，不包含任何统计分析、广告或隐藏数据回传。
           </p>
           <div class="privacy-actions">
             <a href="privacy.html" class="btn btn-secondary" data-i18n="privacy.readPolicy">阅读完整隐私政策 →</a>
@@ -410,7 +434,7 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary data-i18n="faq.q1">XFluent 是免费的吗？使用成本高吗？</summary>
-          <p data-i18n="faq.a1">XFluent 扩展本身完全免费且开源，采用 BYOK（自带密钥）模式。划词翻译单次消耗的 Token 极少，配合主流高性价比大模型几乎可以忽略不计；如果连接本地模型服务则完全零费用。</p>
+          <p data-i18n="faq.a1">XFluent 扩展本身完全免费安装与使用，采用 BYOK（自带密钥）模式。划词翻译单次消耗的 Token 极少，配合主流高性价比大模型几乎可以忽略不计；如果连接本地模型服务则完全零费用。</p>
         </details>
 
         <details class="faq-item">
@@ -445,7 +469,12 @@
         <span class="footer-muted" data-i18n="footer.tagline">大模型语义划词翻译</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/yanboim/xfluent" target="_blank" rel="noopener">GitHub</a>
+        <a
+          href="https://chromewebstore.google.com/detail/aimbeplkafngjhbodobibjoifedkgiid"
+          target="_blank"
+          rel="noopener"
+          data-i18n="footer.store"
+        >Chrome 应用商店</a>
         <a href="privacy.html" data-i18n="footer.privacy">隐私政策</a>
         <a href="mailto:hello@yanbo.im">hello@yanbo.im</a>
       </div>

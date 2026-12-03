@@ -184,18 +184,20 @@ html[data-theme="light"] .icon-sun { display: none; }
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: opacity 0.15s ease;
+  box-shadow: 0 6px 18px rgba(29, 155, 240, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .nav-cta:hover {
-  opacity: 0.88;
+  background: #1a8cd8;
+  transform: translateY(-1px);
 }
 
 /* Hero */
@@ -901,6 +903,13 @@ html[data-theme="light"] .icon-sun { display: none; }
 .copy-mini:hover {
   border-color: var(--accent);
   color: var(--accent-light);
+}
+
+.step-cta {
+  align-self: flex-start;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  margin: 4px 0;
 }
 
 .step-note {

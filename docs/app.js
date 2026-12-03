@@ -13,11 +13,12 @@
       'nav.install': '快速安装',
       'nav.privacy': '隐私安全',
       'nav.faq': '常见问题',
-      'hero.badge': 'Chrome Manifest V3 · 专为 X (Twitter) 深度优化',
+      'nav.download': '下载插件',
+      'hero.badge': 'Chrome 应用商店已上线 · 专为 X (Twitter) 深度优化',
       'hero.title': '划词即语义翻译，<br />写推<span class="accent-text">一键替换</span>地道英文',
       'hero.sub': '告别机械直译与生硬翻译腔。XFluent 智能识别中英互译，读取 X 推文上下文精准解梗，并在发推与评论框中一键替换译文。',
-      'hero.ctaInstall': '立即安装扩展',
-      'hero.ctaGithub': '查看开源代码',
+      'hero.ctaInstall': '前往 Chrome 商店免费安装',
+      'hero.ctaGuide': '查看 3 步上手指南',
       'hero.trust1': '零依赖 · 零追踪',
       'hero.trust2': 'API Key 仅存本地',
       'hero.trust3': '支持主流云端与本地模型',
@@ -60,16 +61,17 @@
       'install.kicker': '3 步快速开始',
       'install.title': '1 分钟装好，即刻开启母语级 X 体验',
       'install.sub': '兼容 Chrome、Edge、Brave、Arc 等所有 Chromium 内核浏览器。',
-      'install.s1Title': '获取并加载扩展',
-      'install.s1Desc': 'Chrome 应用商店审核中，你现在就可以通过 GitHub 零构建直接本地加载（无需 npm install）：',
-      'install.s1Note': '打开 <code>chrome://extensions/</code> → 开启「开发者模式」→ 点击「加载已解压的扩展程序」选择仓库目录即可。',
+      'install.s1Title': 'Chrome 商店一键安装',
+      'install.s1Desc': '前往 Chrome 应用商店页面，点击「添加至 Chrome」即可秒速安装并自动接收后续版本更新：',
+      'install.s1Btn': '直接前往 Chrome 应用商店 →',
+      'install.s1Note': 'Edge、Brave、Arc 等 Chromium 内核浏览器同样可直接点击上方按钮一键安装。',
       'install.s2Title': '配置你的大模型 API',
       'install.s2Desc': '点击浏览器工具栏的 XFluent 图标进入设置页，填入你常用的主流云端大模型、本地模型或自定义兼容中转接口，点击一键测试试译即可保存。',
       'install.s3Title': '划词即译 · 一键替换',
       'install.s3Desc': '打开 X (Twitter) 或任意网页，划选英文看地道中文，或在发推框划选中文点击「替换」直接变成母语英文；按 Alt+T 或右键也可随时呼出。',
       'privacy.kicker': '隐私与安全承诺',
       'privacy.title': '你的 API Key 和翻译内容，绝不经过第三方中转',
-      'privacy.desc': 'XFluent 坚持本地优先、零追踪架构。扩展完全开源透明，不包含任何统计分析或广告代码，你可以随时查阅源码。',
+      'privacy.desc': 'XFluent 坚持本地优先、零追踪架构，严格遵循最小权限原则，不包含任何统计分析、广告或隐藏数据回传。',
       'privacy.readPolicy': '阅读完整隐私政策 →',
       'privacy.p1Title': '零自建后端服务器',
       'privacy.p1Desc': '请求直接从你的浏览器发出，直连你配置的模型接口。',
@@ -79,7 +81,7 @@
       'privacy.p3Desc': '连接本机模型服务时，翻译内容全程不离开你的电脑。',
       'faq.title': '常见问题',
       'faq.q1': 'XFluent 是免费的吗？使用成本高吗？',
-      'faq.a1': 'XFluent 扩展本身完全免费且开源，采用 BYOK（自带密钥）模式。划词翻译单次消耗的 Token 极少，配合主流高性价比大模型几乎可以忽略不计；如果连接本地模型服务则完全零费用。',
+      'faq.a1': 'XFluent 扩展本身完全免费安装与使用，采用 BYOK（自带密钥）模式。划词翻译单次消耗的 Token 极少，配合主流高性价比大模型几乎可以忽略不计；如果连接本地模型服务则完全零费用。',
       'faq.q2': '为什么默认划词后显示小图标，而不是直接自动翻译？',
       'faq.a2': '为了避免你日常浏览网页或复制文字时频繁误触而浪费大模型 Token。如果你更喜欢松开鼠标立刻翻译，可以在插件弹窗里一键切换为「自动弹出」模式，或者随时用 Alt+T 快捷键触发。',
       'faq.q3': '在 X 发推框点击「替换」后，字数统计会正常更新吗？',
@@ -89,6 +91,7 @@
       'faq.q5': '支持 Edge、Brave、Arc 等浏览器吗？',
       'faq.a5': '完全支持。只要是基于 Chromium 内核且支持 Chrome Manifest V3 扩展的桌面浏览器均可流畅运行。',
       'footer.tagline': '大模型语义划词翻译',
+      'footer.store': 'Chrome 应用商店',
       'footer.privacy': '隐私政策',
     },
     en: {
@@ -97,11 +100,12 @@
       'nav.install': 'Install',
       'nav.privacy': 'Privacy',
       'nav.faq': 'FAQ',
-      'hero.badge': 'Chrome Manifest V3 · Built for X (Twitter)',
+      'nav.download': 'Add to Chrome',
+      'hero.badge': 'Available on Chrome Web Store · Built for X (Twitter)',
       'hero.title': 'Semantic translation,<br /><span class="accent-text">one-click replace</span> on X',
       'hero.sub': 'Ditch robotic literal translations. XFluent auto-detects Chinese & English, reads surrounding X post context to decode slang, and replaces selected text directly in your compose box.',
-      'hero.ctaInstall': 'Install Extension',
-      'hero.ctaGithub': 'View on GitHub',
+      'hero.ctaInstall': 'Add to Chrome — Free',
+      'hero.ctaGuide': '3-Step Quick Start',
       'hero.trust1': 'Zero dependencies · Zero tracking',
       'hero.trust2': 'Local-only API keys',
       'hero.trust3': 'Cloud & local LLM ready',
@@ -144,16 +148,17 @@
       'install.kicker': '3-Step Quick Start',
       'install.title': 'Up and running in under a minute',
       'install.sub': 'Compatible with Chrome, Edge, Brave, Arc, and all Chromium browsers.',
-      'install.s1Title': 'Load the Extension',
-      'install.s1Desc': 'While Chrome Web Store review completes, load the zero-build extension directly from GitHub (no npm install required):',
-      'install.s1Note': 'Open <code>chrome://extensions/</code> → enable Developer Mode → click "Load unpacked" and pick the cloned folder.',
+      'install.s1Title': 'One-Click Chrome Store Install',
+      'install.s1Desc': 'Visit the official Chrome Web Store listing and click "Add to Chrome" to install instantly with automatic updates:',
+      'install.s1Btn': 'Open Chrome Web Store →',
+      'install.s1Note': 'Works seamlessly on Chrome, Edge, Brave, Arc, and other Chromium desktop browsers.',
       'install.s2Title': 'Connect Your LLM API',
       'install.s2Desc': 'Click the XFluent toolbar icon to open Settings, add your preferred cloud or local OpenAI-compatible API endpoint, and run the built-in test.',
       'install.s3Title': 'Highlight, Translate & Replace',
       'install.s3Desc': 'Select any text on X or across the web to get fluent semantic translations—or hit "Replace" inside compose boxes to swap text instantly.',
       'privacy.kicker': 'Privacy & Security',
       'privacy.title': 'Your API keys and text never touch our servers',
-      'privacy.desc': 'XFluent is open source, local-first, and zero-tracking. No analytics, no ads, and no developer proxy in the middle.',
+      'privacy.desc': 'XFluent is built with a local-first, zero-tracking architecture—no analytics, no ads, and no developer proxy in the middle.',
       'privacy.readPolicy': 'Read Privacy Policy →',
       'privacy.p1Title': 'Zero Developer Backend',
       'privacy.p1Desc': 'Requests go directly from your browser to the model endpoint you configure.',
@@ -163,7 +168,7 @@
       'privacy.p3Desc': 'Point to a local model server on localhost so text never leaves your machine.',
       'faq.title': 'Frequently Asked Questions',
       'faq.q1': 'Is XFluent free to use?',
-      'faq.a1': 'Yes. XFluent is completely free and open source under a Bring-Your-Own-Key (BYOK) model. Single selection translations use tiny token counts, or run at zero cost with local models.',
+      'faq.a1': 'Yes. XFluent is free to install from the Chrome Web Store under a Bring-Your-Own-Key (BYOK) model. Single selection translations use tiny token counts, or run at zero cost with local models.',
       'faq.q2': 'Why does it show a small icon instead of translating immediately on highlight?',
       'faq.a2': 'To prevent accidental token spend while reading or copying text. You can switch to Auto-Popup mode anytime in the popup menu, or press Alt+T on demand.',
       'faq.q3': 'Does "Replace" update X\'s character counter properly?',
@@ -173,6 +178,7 @@
       'faq.q5': 'Does it support Edge, Brave, or Arc?',
       'faq.a5': 'Yes. Any desktop Chromium browser supporting Chrome Manifest V3 extensions runs XFluent seamlessly.',
       'footer.tagline': 'LLM Semantic Selection Translator',
+      'footer.store': 'Chrome Web Store',
       'footer.privacy': 'Privacy Policy',
     },
   };
@@ -199,8 +205,6 @@
   const demoResetBtn = document.getElementById('demoResetBtn');
   const demoExplainToggle = document.getElementById('demoExplainToggle');
   const demoSlangNote = document.getElementById('demoSlangNote');
-  const copyCloneBtn = document.getElementById('copyCloneBtn');
-  const cloneCmd = document.getElementById('cloneCmd');
 
   function t(key) {
     return I18N[currentLang]?.[key] ?? I18N.zh[key] ?? key;
@@ -344,19 +348,6 @@
     demoExplainToggle.textContent = demoSlangNote.hidden
       ? t('demo.toggleExplainShow')
       : t('demo.toggleExplainHide');
-  });
-
-  // Copy clone command
-  copyCloneBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(cloneCmd.textContent.trim());
-    } catch {
-      // ignore
-    }
-    copyCloneBtn.textContent = t('demo.copiedBtn');
-    setTimeout(() => {
-      copyCloneBtn.textContent = t('demo.copyBtn');
-    }, 1500);
   });
 
   applyTheme(currentTheme);
