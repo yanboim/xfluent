@@ -1,5 +1,6 @@
 import { DEFAULT_SETTINGS } from '../shared/defaults.js';
 import { detectDirection } from '../shared/lang.js';
+import { renderSafeMarkdown } from '../shared/markdown.js';
 
 const enabledToggle = document.getElementById('enabledToggle');
 const statusBar = document.getElementById('statusBar');
@@ -165,11 +166,13 @@ function runQuickTranslate() {
     if (msg.type === 'meta') {
       quickDirBadge.textContent = `${msg.sourceLang} → ${msg.targetLang}`;
     } else if (msg.type === 'delta') {
-      if (!quickResultText) quickOutput.textContent = '';
       quickResultText += msg.text || '';
-      quickOutput.textContent = quickResultText;
+      quickOutput.innerHTML = renderSafeMarkdown(quickResultText);
       quickCopyBtn.hidden = false;
     } else if (msg.type === 'done') {
+      if (quickResultText) {
+        quickOutput.innerHTML = renderSafeMarkdown(quickResultText);
+      }
       quickTranslateBtn.disabled = false;
       activePort = null;
     } else if (msg.type === 'error') {

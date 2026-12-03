@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "XFluent - 大模型语义划词翻译",
   "short_name": "XFluent",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "基于大模型的网页划词语义翻译插件，默认中英智能互译，拒绝机械翻译腔，深度适配 X (Twitter) 语境与暗黑主题。",
   "icons": {
     "16": "icons/icon16.png",

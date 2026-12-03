@@ -132,6 +132,140 @@
   }
 
   /**
+   * Safe zero-dependency Markdown renderer (HTML-escapes first, handles CJK bold/code/lists/callouts).
+   */
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderInlineMarkdown(raw) {
+    const escaped = escapeHtml(raw);
+    const codeSlots = [];
+
+    let text = escaped.replace(/`([^`\n]+)`/g, (_m, code) => {
+      const idx = codeSlots.length;
+      codeSlots.push(`<code class="xf-md-code">${code}</code>`);
+      return `\u0000CODE${idx}\u0000`;
+    });
+
+    text = text.replace(/\*\*\s*([^\n*](?:[^\n*]*?[^\n*\s])?)\s*\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/(?<!\*)\*([^\s*\n](?:[^\n*]*?[^\s*\n])?)\*(?!\*)/g, '<em>$1</em>');
+    text = text.replace(/\u0000CODE(\d+)\u0000/g, (_m, idx) => codeSlots[Number(idx)] || '');
+
+    return text;
+  }
+
+  function renderSafeMarkdown(markdown) {
+    const normalized = String(markdown || '').replace(/\r\n?/g, '\n').trim();
+    if (!normalized) return '';
+
+    const lines = normalized.split('\n');
+    const blocks = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const trimmed = lines[i].trim();
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      if (trimmed.startsWith('```')) {
+        const codeLines = [];
+        i += 1;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) {
+          codeLines.push(lines[i]);
+          i += 1;
+        }
+        if (i < lines.length) i += 1;
+        blocks.push(`<pre class="xf-md-pre"><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        continue;
+      }
+
+      const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+      if (headingMatch) {
+        blocks.push(`<div class="xf-md-h">${renderInlineMarkdown(headingMatch[1])}</div>`);
+        i += 1;
+        continue;
+      }
+
+      const boldTitleMatch = trimmed.match(/^\*\*\s*([^\n*]+?)\s*\*\*$/);
+      if (boldTitleMatch && lines.length > 1) {
+        blocks.push(`<div class="xf-md-h">${renderInlineMarkdown(boldTitleMatch[1])}</div>`);
+        i += 1;
+        continue;
+      }
+
+      if (trimmed.startsWith('💡')) {
+        const calloutLines = [trimmed];
+        i += 1;
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^(#{1,4}\s+|[-*•]\s+|\d+[.)]\s+|>\s?|```|\*\*\s*[^\n*]+?\s*\*\*$)/.test(lines[i].trim())
+        ) {
+          calloutLines.push(lines[i].trim());
+          i += 1;
+        }
+        blocks.push(
+          `<div class="xf-md-callout">${calloutLines.map(renderInlineMarkdown).join('<br>')}</div>`
+        );
+        continue;
+      }
+
+      if (/^>\s?/.test(trimmed)) {
+        const quoteLines = [];
+        while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+          quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+          i += 1;
+        }
+        blocks.push(
+          `<blockquote class="xf-md-quote">${quoteLines.map(renderInlineMarkdown).join('<br>')}</blockquote>`
+        );
+        continue;
+      }
+
+      if (/^[-*•]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^[-*•]\s+/, ''))}</li>`);
+          i += 1;
+        }
+        blocks.push(`<ul class="xf-md-list">${items.join('')}</ul>`);
+        continue;
+      }
+
+      if (/^\d+[.)]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^\d+[.)]\s+/, ''))}</li>`);
+          i += 1;
+        }
+        blocks.push(`<ol class="xf-md-list">${items.join('')}</ol>`);
+        continue;
+      }
+
+      const paraLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,4}\s+|[-*•]\s+|\d+[.)]\s+|>\s?|```|💡|\*\*\s*[^\n*]+?\s*\*\*$)/.test(lines[i].trim())
+      ) {
+        paraLines.push(lines[i]);
+        i += 1;
+      }
+      blocks.push(`<p class="xf-md-p">${paraLines.map(renderInlineMarkdown).join('<br>')}</p>`);
+    }
+
+    return blocks.join('');
+  }
+
+  /**
    * Strip optional trailing slang/context note before inserting replacement text.
    */
   function stripSlangNote(text) {
@@ -518,7 +652,7 @@
           <span class="xf-brand-dot" aria-hidden="true"></span>
           <button type="button" class="xf-pill xf-dir-btn" title="点击切换翻译方向">
             <span class="xf-dir-label">识别语种中…</span>
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="xf-dir-swap-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
@@ -610,7 +744,11 @@
 
     cardEl.querySelector('.xf-dir-btn').addEventListener('click', () => {
       if (!currentSelection) return;
-      const nextDir = currentDirection === 'zh-to-en' ? 'en-to-zh' : 'zh-to-en';
+      const nextDir = currentExplainOnly
+        ? currentDirection
+        : currentDirection === 'zh-to-en'
+          ? 'en-to-zh'
+          : 'zh-to-en';
       startTranslation(currentSelection, {
         forceDirection: nextDir,
         styleOverride: currentStyle,
@@ -858,7 +996,9 @@
     updateStyleButtonLabel();
     updateReplaceButtonState();
 
+    const dirBtn = cardEl.querySelector('.xf-dir-btn');
     const dirLabel = cardEl.querySelector('.xf-dir-label');
+    const dirSwapIcon = cardEl.querySelector('.xf-dir-swap-icon');
     const xBadge = cardEl.querySelector('.xf-x-badge');
     const sourceWrap = cardEl.querySelector('.xf-source-wrap');
     const sourceText = cardEl.querySelector('.xf-source-text');
@@ -870,6 +1010,8 @@
     const explainBtn = cardEl.querySelector('.xf-explain-btn');
 
     dirLabel.textContent = currentExplainOnly ? '语境与梗解读' : '语义理解中…';
+    dirBtn.title = currentExplainOnly ? '点击返回语义翻译' : '点击切换翻译方向';
+    dirSwapIcon.classList.toggle('xf-hidden', currentExplainOnly);
     xBadge.classList.add('xf-hidden');
     explainBtn.classList.toggle('xf-active', currentExplainOnly);
 
@@ -911,11 +1053,8 @@
         }
 
         if (msg.type === 'delta') {
-          if (!currentTextOutput) {
-            resultEl.textContent = '';
-          }
           currentTextOutput += msg.text || '';
-          resultEl.textContent = currentTextOutput;
+          resultEl.innerHTML = renderSafeMarkdown(currentTextOutput);
           adjustCardIntoViewport();
           return;
         }
@@ -923,6 +1062,9 @@
         if (msg.type === 'done') {
           isStreaming = false;
           resultEl.classList.remove('xf-streaming');
+          if (currentTextOutput) {
+            resultEl.innerHTML = renderSafeMarkdown(currentTextOutput);
+          }
           updateReplaceButtonState();
           adjustCardIntoViewport();
           return;
@@ -1343,23 +1485,124 @@
         overflow-y: auto;
         flex: 1 1 auto;
         min-height: 62px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--xf-border) transparent;
+      }
+
+      .xf-body::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .xf-body::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .xf-body::-webkit-scrollbar-thumb {
+        background: var(--xf-border);
+        border-radius: 999px;
+      }
+
+      .xf-body::-webkit-scrollbar-thumb:hover {
+        background: var(--xf-text-muted);
       }
 
       .xf-result {
         font-size: 14.5px;
         line-height: 1.68;
         color: var(--xf-text);
-        white-space: pre-wrap;
+        white-space: normal;
         word-break: break-word;
         user-select: text;
       }
 
-      .xf-result.xf-streaming::after {
+      .xf-result > :first-child {
+        margin-top: 0;
+      }
+
+      .xf-result > :last-child {
+        margin-bottom: 0;
+      }
+
+      .xf-md-h {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--xf-text);
+        margin: 12px 0 5px;
+        letter-spacing: -0.01em;
+      }
+
+      .xf-md-p {
+        margin: 0 0 8px;
+      }
+
+      .xf-md-list {
+        margin: 4px 0 10px;
+        padding-left: 18px;
+      }
+
+      .xf-md-list li {
+        margin-bottom: 6px;
+      }
+
+      .xf-md-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .xf-result strong {
+        font-weight: 700;
+        color: var(--xf-text);
+      }
+
+      .xf-result em {
+        font-style: italic;
+      }
+
+      .xf-md-code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, "SF Mono", monospace;
+        font-size: 0.87em;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: var(--xf-bg-subtle);
+        border: 1px solid var(--xf-border);
+        color: var(--xf-accent);
+      }
+
+      .xf-md-pre {
+        margin: 8px 0;
+        padding: 9px 11px;
+        border-radius: 9px;
+        background: var(--xf-bg-subtle);
+        border: 1px solid var(--xf-border);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-x: auto;
+      }
+
+      .xf-md-quote {
+        margin: 8px 0;
+        padding: 4px 0 4px 11px;
+        border-left: 3px solid var(--xf-accent);
+        color: var(--xf-text-muted);
+      }
+
+      .xf-md-callout {
+        margin-top: 10px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--xf-accent-soft);
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--xf-text);
+      }
+
+      .xf-result.xf-streaming > :last-child:not(.xf-loading)::after {
         content: "";
         display: inline-block;
         width: 2px;
         height: 1em;
-        margin-left: 2px;
+        margin-left: 3px;
         vertical-align: -0.14em;
         background: var(--xf-accent);
         animation: xf-blink 0.9s infinite;
